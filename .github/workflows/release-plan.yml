@@ -1,0 +1,120 @@
+name: Create release and version tag
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      release_type:
+        description: Release version increment
+        required: true
+        default: auto
+        type: choice
+        options:
+          - auto
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Determine next semantic version
+        shell: bash
+        run: |
+          set -e
+
+          latest_tag=$(git tag --sort=-v:refname | head -n 1)
+          requested_type="${{ github.event.inputs.release_type || 'auto' }}"
+
+          if [ -n "$latest_tag" ]; then
+            version=${latest_tag#v}
+          else
+            version=$(sed -n 's/^[[:space:]]*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' package.json | head -n 1)
+          fi
+
+          IFS='.' read -r major minor patch <<< "$version"
+
+          if [ "$requested_type" = "patch" ]; then
+            bump=patch
+          elif [ "$requested_type" = "minor" ]; then
+            bump=minor
+          elif [ "$requested_type" = "major" ]; then
+            bump=major
+          else
+            range=""
+            if [ -n "$latest_tag" ]; then
+              range="$latest_tag..HEAD"
+            fi
+
+            commits=$(git log $range --pretty=format:"%H%n%B%n---COMMIT---")
+            if printf '%s' "$commits" | grep -Eqi 'BREAKING CHANGE|^[a-z]+!:'; then
+              bump=major
+            elif printf '%s' "$commits" | grep -Eqi '^feat(\([^)]*\))?!?:'; then
+              bump=minor
+            elif [ -n "$latest_tag" ] && [ -n "$(git log $range --pretty=format:'%H')" ]; then
+              bump=patch
+            else
+              echo "No new commits require a release."
+              echo "should_release=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+
+          case "$bump" in
+            major)
+              major=$((major + 1)); minor=0; patch=0
+              ;;
+            minor)
+              minor=$((minor + 1)); patch=0
+              ;;
+            patch)
+              patch=$((patch + 1))
+              ;;
+          esac
+
+          next_version="$major.$minor.$patch"
+          echo "latest_tag=$latest_tag" >> "$GITHUB_OUTPUT"
+          echo "next_version=$next_version" >> "$GITHUB_OUTPUT"
+          echo "tag_name=v$next_version" >> "$GITHUB_OUTPUT"
+          echo "should_release=true" >> "$GITHUB_OUTPUT"
+        id: version
+
+      - name: Stop when no release is needed
+        if: steps.version.outputs.should_release != 'true'
+        run: echo "There is no release-worthy change since the latest tag."
+
+      - name: Create and push release tag
+        if: steps.version.outputs.should_release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          version="${{ steps.version.outputs.next_version }}"
+          tag="${{ steps.version.outputs.tag_name }}"
+
+          git tag -a "$tag" -m "Release $tag"
+          git push origin "$tag"
+
+          latest_tag="${{ steps.version.outputs.latest_tag }}"
+          notes_args=(--generate-notes --title "Portfolio $tag")
+          if [ -n "$latest_tag" ]; then
+            notes_args+=(--notes-start-tag "$latest_tag")
+          fi
+
+          gh release create "$tag" "${notes_args[@]}"

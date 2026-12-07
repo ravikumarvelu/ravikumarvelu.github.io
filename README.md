@@ -52,6 +52,17 @@ Update portfolio details in `src/data/portfolio.json` instead of hardcoding cont
 
 The repository deploys to GitHub Pages from pushes to `main` or manual workflow runs through `.github/workflows/github-page-deploy.yml`. The workflow installs dependencies with `npm ci`, runs the Vitest suite, builds the Vite site, and publishes `dist/`.
 
+## Releases
+
+The `release-plan.yml` workflow creates a semantic version tag and GitHub release without pushing back to `main`. Tests and builds remain handled by the deployment workflow.
+
+- Pushes to `main` determine the next version automatically.
+- Commits with breaking changes increment the major version.
+- Commits starting with `feat:` increment the minor version.
+- Other new commits increment the patch version.
+- Manual workflow runs can force `patch`, `minor`, or `major`.
+- The workflow creates an annotated `vX.Y.Z` tag and generates release notes without pushing a version commit to `main`, so GitHub Pages does not redeploy.
+
 ## Repository conventions
 
 - Do not edit files in `dist/`.
