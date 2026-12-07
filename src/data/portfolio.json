@@ -1,0 +1,111 @@
+{
+  "identity": {
+    "name": "Ravi Kumar V",
+    "portfolioLabel": "RAVI KUMAR VELU / PORTFOLIO",
+    "location": "Chennai, India",
+    "role": "DevOps Engineer",
+    "headline": "Azure & Kubernetes",
+    "summary": "DevOps engineer with 3+ years of experience owning CI/CD and cloud infrastructure for enterprise teams. I build repeatable delivery systems with Azure DevOps, GitHub Actions, Terraform, and AKS, and I’m open to Senior DevOps Engineer and Azure DevOps Engineer roles."
+  },
+  "links": {
+    "email": "mailto:ravikumarvelu2000@gmail.com",
+    "github": "https://github.com/ravikumarvelu",
+    "linkedin": "https://www.linkedin.com/in/ravikumarvelu"
+  },
+  "navigation": {
+    "topics": "AZURE · KUBERNETES · CI/CD",
+    "expertise": "Expertise",
+    "experience": "Experience",
+    "contact": "Get in touch"
+  },
+  "hero": {
+    "connectLabel": "Let’s connect",
+    "githubLabel": "GitHub profile",
+    "linkedinLabel": "LinkedIn",
+    "imageAlt": "Abstract view of connected infrastructure at night",
+    "imageCaption": "Built for reliable releases.",
+    "terminalLabel": "Illustrative deployment status",
+    "terminalTitle": "Pipeline metrics",
+    "workflowLabel": "reusable workflows",
+    "impact": [
+      "8 shared templates",
+      "~50 deployment pipelines",
+      "80+ developers supported"
+    ]
+  },
+  "expertise": {
+    "kicker": "01 / Technical expertise",
+    "heading": ["Build the path from", "commit to confidence."],
+    "description": "Cloud infrastructure, delivery automation, Kubernetes operations, security, and observability tuned for dependable releases.",
+    "areas": [
+      {
+        "title": "Cloud platform",
+        "description": "Microsoft Azure across AKS, App Service, Logic Apps, Functions, VNets, PostgreSQL, Data Factory, Storage, and Key Vault."
+      },
+      {
+        "title": "CI/CD at scale",
+        "description": "Eight reusable Azure DevOps and GitHub Actions templates powering about 50 deployment pipelines for 80+ developers."
+      },
+      {
+        "title": "Kubernetes & IaC",
+        "description": "AKS, Docker, Terraform, ARM, FluxCD, Cilium, and Istio across development, staging, and production environments."
+      },
+      {
+        "title": "Security & operations",
+        "description": "CodeQL, SonarQube, Gitleaks, Azure Monitor, Grafana, FinOps automation, Python, PowerShell, and Azure AI application work with RAG and MCP."
+      }
+    ]
+  },
+  "experience": {
+    "kicker": "02 / Professional experience",
+    "title": ["Software Engineer", "(DevOps)"],
+    "company": "LTIMindtree",
+    "location": "Chennai, India",
+    "dates": "September 2023 – Present",
+    "highlightsLabel": "Selected experience highlights",
+    "highlights": [
+      {
+        "title": "Reusable delivery foundations",
+        "description": "Built eight shared workflow templates for roughly 50 pipelines across three concurrent projects, supporting 80+ developers as the sole DevOps engineer."
+      },
+      {
+        "title": "Faster, leaner builds",
+        "description": "Consolidated five service build stages into one shared pipeline, reducing build steps by 80% while maintaining the deployment window and rollback behavior."
+      },
+      {
+        "title": "Reliable cloud delivery",
+        "description": "Provisioned infrastructure with Terraform and ARM, operated AKS workloads, and supported Azure services across development, staging, and production."
+      },
+      {
+        "title": "Security built into release workflows",
+        "description": "Added CodeQL and SonarQube as release gates, with automated pull request updates and build-failure notifications."
+      }
+    ],
+    "certifications": {
+      "title": "Certifications",
+      "items": [
+        "Microsoft Azure Administrator Associate (AZ-104)",
+        "AWS Certified Cloud Practitioner",
+        "GitHub Foundations",
+        "GitHub Copilot",
+        "Claude 101"
+      ]
+    },
+    "education": {
+      "title": "Education",
+      "degree": "B.E. Mechanical Engineering",
+      "institution": "College of Engineering, Guindy, Anna University",
+      "dates": "2018–2022"
+    }
+  },
+  "contact": {
+    "heading": "Let’s make the next release smoother.",
+    "description": "Open to Senior DevOps Engineer and Azure DevOps Engineer roles.",
+    "buttonLabel": "Email Ravi"
+  },
+  "footer": {
+    "name": "Ravi Kumar Velu",
+    "linkedinLabel": "LinkedIn ↗",
+    "githubLabel": "GitHub ↗"
+  }
+}
