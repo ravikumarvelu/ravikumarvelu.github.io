@@ -1,7 +1,7 @@
 import portfolio from "../data/portfolio.json";
 
 export default function Experience() {
-  const { experience } = portfolio;
+  const { experience, certifications, education } = portfolio;
 
   return (
     <section className="story" id="experience">
@@ -20,31 +20,38 @@ export default function Experience() {
           </p>
         </div>
         <div className="steps" aria-label={experience.highlightsLabel}>
-          {experience.highlights.map(({ title, description }, index) => (
-            <div className="step" key={title}>
-              <div className="step-index">
-                {String(index + 1).padStart(2, "0")}
+          {experience.highlights.map(
+            ({ title, description, projectCount }, index) => (
+              <div className="step" key={title}>
+                <div className="step-index">
+                  {String(index + 1).padStart(2, "0")}
+                </div>
+                <div>
+                  <h3>{title}</h3>
+                  <p>
+                    {projectCount
+                      ? description.replace("{projectCount}", projectCount)
+                      : description}
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </div>
-            </div>
-          ))}
+            ),
+          )}
         </div>
       </div>
       <div className="wrap resume-details">
         <div className="resume-detail">
-          <div className="section-kicker">
-            {experience.certifications.title}
-          </div>
-          <p>{experience.certifications.items.join(" · ")}</p>
+          <h3 className="section-kicker resume-detail-title">
+            {certifications.title}
+          </h3>
+          <p>{certifications.items.join(" · ")}</p>
         </div>
         <div className="resume-detail">
-          <div className="section-kicker">{experience.education.title}</div>
+          <h3 className="section-kicker resume-detail-title">
+            {education.title}
+          </h3>
           <p>
-            {experience.education.degree} · {experience.education.institution} ·{" "}
-            {experience.education.dates}
+            {education.degree} · {education.institution} · {education.dates}
           </p>
         </div>
       </div>

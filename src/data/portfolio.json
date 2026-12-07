@@ -1,11 +1,25 @@
 {
+  "metadata": {
+    "title": "Ravi Kumar Velu | Azure DevOps Engineer",
+    "description": "Ravi Kumar V is a DevOps engineer in Chennai with 3+ years of experience in Azure, Kubernetes, Terraform, CI/CD automation, and cloud infrastructure.",
+    "themeColor": "#0878d1",
+    "canonicalUrl": "https://ravikumarvelu.github.io/",
+    "openGraph": {
+      "type": "website",
+      "description": "DevOps engineer building repeatable delivery systems with Azure DevOps, GitHub Actions, Terraform, and AKS."
+    },
+    "twitter": {
+      "card": "summary",
+      "description": "DevOps engineer building repeatable delivery systems with Azure DevOps, GitHub Actions, Terraform, and AKS."
+    }
+  },
   "identity": {
     "name": "Ravi Kumar V",
     "portfolioLabel": "RAVI KUMAR VELU / PORTFOLIO",
     "location": "Chennai, India",
     "role": "DevOps Engineer",
     "headline": "Azure & Kubernetes",
-    "summary": "DevOps engineer with 3+ years of experience owning CI/CD and cloud infrastructure for enterprise teams. I build repeatable delivery systems with Azure DevOps, GitHub Actions, Terraform, and AKS, and I’m open to Senior DevOps Engineer and Azure DevOps Engineer roles."
+    "summary": "DevOps engineer with 3+ years of experience owning CI/CD and cloud infrastructure for enterprise teams. I build repeatable delivery systems with Azure DevOps, GitHub Actions, Terraform, and AKS. Open to Senior DevOps Engineer, Azure DevOps Engineer, Cloud Engineer and Platform Engineer roles."
   },
   "links": {
     "email": "mailto:ravikumarvelu2000@gmail.com",
@@ -16,10 +30,12 @@
     "topics": "AZURE · KUBERNETES · CI/CD",
     "expertise": "Expertise",
     "experience": "Experience",
+    "projects": "Projects",
     "contact": "Get in touch"
   },
   "hero": {
     "connectLabel": "Let’s connect",
+    "resumeLabel": "Download Resume",
     "githubLabel": "GitHub profile",
     "linkedinLabel": "LinkedIn",
     "imageAlt": "Abstract view of connected infrastructure at night",
@@ -48,12 +64,34 @@
       },
       {
         "title": "Kubernetes & IaC",
-        "description": "AKS, Docker, Terraform, ARM, FluxCD, Cilium, and Istio across development, staging, and production environments."
+        "description": "AKS, Docker, Terraform, ARM, and FluxCD GitOps across development, staging, and production environments."
       },
       {
         "title": "Security & operations",
-        "description": "CodeQL, SonarQube, Gitleaks, Azure Monitor, Grafana, FinOps automation, Python, PowerShell, and Azure AI application work with RAG and MCP."
+        "description": "CodeQL, SonarQube, Gitleaks, Azure Monitor, Grafana, Python, PowerShell, and Azure AI application work with RAG and MCP."
       }
+    ],
+    "skills": [
+      "Azure DevOps",
+      "GitHub Actions",
+      "Terraform",
+      "ARM Templates",
+      "AKS",
+      "Kubernetes",
+      "Docker",
+      "FluxCD",
+      "SonarQube",
+      "Gitleaks",
+      "CodeQL",
+      "Dependabot",
+      "Grafana",
+      "Azure Monitor",
+      "Python",
+      "Bash",
+      "PowerShell",
+      "Azure AI Foundry",
+      "RAG",
+      "MCP"
     ]
   },
   "experience": {
@@ -66,7 +104,8 @@
     "highlights": [
       {
         "title": "Reusable delivery foundations",
-        "description": "Built eight shared workflow templates for roughly 50 pipelines across three concurrent projects, supporting 80+ developers as the sole DevOps engineer."
+        "description": "Built eight shared workflow templates for roughly 50 pipelines across {projectCount} concurrent projects, supporting 80+ developers as the sole DevOps engineer.",
+        "projectCount": 3
       },
       {
         "title": "Faster, leaner builds",
@@ -79,32 +118,92 @@
       {
         "title": "Security built into release workflows",
         "description": "Added CodeQL and SonarQube as release gates, with automated pull request updates and build-failure notifications."
+      },
+      {
+        "title": "Containers and GitOps",
+        "description": "Implemented FluxCD GitOps workflows for version-controlled, auditable Kubernetes deployments, speeding up rollbacks and release traceability."
+      },
+      {
+        "title": "Monitoring and alerting",
+        "description": "Built monitoring with Azure Dashboards, Grafana and Azure Alerts to catch production bottlenecks before users are affected."
+      },
+      {
+        "title": "AI chat application",
+        "description": "Developed and integrated an AI chat application into an existing enterprise application using Azure AI Foundry, Model Context Protocol (MCP) and RAG, with Azure Storage Account as the document knowledge source."
+      },
+      {
+        "title": "Zero missed releases",
+        "description": "Own end-to-end DevOps delivery as the sole DevOps engineer for a Fortune 500 global consumer goods client, with zero missed production releases."
       }
-    ],
-    "certifications": {
-      "title": "Certifications",
-      "items": [
-        "Microsoft Azure Administrator Associate (AZ-104)",
-        "AWS Certified Cloud Practitioner",
-        "GitHub Foundations",
-        "GitHub Copilot",
-        "Claude 101"
-      ]
-    },
-    "education": {
-      "title": "Education",
-      "degree": "B.E. Mechanical Engineering",
-      "institution": "College of Engineering, Guindy, Anna University",
-      "dates": "2018–2022"
-    }
+    ]
+  },
+  "certifications": {
+    "title": "Certifications",
+    "items": [
+      "Microsoft Azure Administrator Associate (AZ-104)",
+      "Microsoft Azure Fundamentals (AZ-900)",
+      "AWS Certified Cloud Practitioner",
+      "GitHub Actions",
+      "GitHub Copilot",
+      "GitHub Foundations",
+      "Claude 101"
+    ]
+  },
+  "education": {
+    "title": "Education",
+    "degree": "B.E. Mechanical Engineering",
+    "institution": "College of Engineering, Guindy, Anna University",
+    "dates": "2018–2022"
+  },
+  "projects": {
+    "kicker": "03 / Projects",
+    "items": [
+      {
+        "title": "Production approval gate",
+        "problem": "Client production deployments needed an approval step before release.",
+        "approach": "A GitHub Actions workflow (prod-approval-gate.yml) sets the commit status to pending and posts PR metadata to an Azure Logic App. The Logic App sends Approve/Reject emails through Office 365.",
+        "result": "The Logic App waits up to two days for a decision, then updates the GitHub status accordingly.",
+        "tags": ["Azure Logic Apps", "GitHub Actions", "Office 365"],
+        "image": "/assets/projects/github-actions-azure-approval-deployment-flow.webp",
+        "imageAlt": "GitHub Actions Azure approval deployment flow diagram"
+      },
+      {
+        "title": "Cherry-pick automation",
+        "problem": "Manual dev-to-QA branching.",
+        "approach": "GitHub Actions workflow that automates cherry-picking from dev to QA.",
+        "result": "Replaced the manual dev-to-QA branching process.",
+        "tags": ["GitHub Actions"],
+        "image": "/assets/projects/github-actions-cherry-pick-flow.webp",
+        "imageAlt": "GitHub Actions cherry-pick flow diagram"
+      },
+      {
+        "title": "Shared build pipeline",
+        "problem": "Five separate service build stages duplicated effort.",
+        "approach": "Consolidated five service build stages into one shared pipeline.",
+        "result": "Cut build steps by 80% while holding the ~14-minute deployment window.",
+        "tags": ["Azure DevOps", "GitHub Actions"],
+        "image": "/assets/projects/github-actions-parallel-flow.webp",
+        "imageAlt": "GitHub Actions parallel flow diagram"
+      },
+      {
+        "title": "AI chat integration",
+        "problem": null,
+        "approach": "Azure AI Foundry + MCP + RAG over Azure Storage Account documents, added to an existing application.",
+        "result": null,
+        "tags": ["Azure AI Foundry", "MCP", "RAG", "Azure Storage Account"],
+        "image": "/assets/projects/azure-ai-flow.webp",
+        "imageAlt": "Azure AI flow diagram"
+      }
+    ]
   },
   "contact": {
+    "kicker": "04 / Get in touch",
     "heading": "Let’s make the next release smoother.",
-    "description": "Open to Senior DevOps Engineer and Azure DevOps Engineer roles.",
+    "description": "Open to Senior DevOps Engineer, Azure DevOps Engineer, Cloud Engineer and Platform Engineer roles.",
     "buttonLabel": "Email Ravi"
   },
   "footer": {
-    "name": "Ravi Kumar Velu",
+    "name": "Ravi Kumar V",
     "linkedinLabel": "LinkedIn ↗",
     "githubLabel": "GitHub ↗"
   }

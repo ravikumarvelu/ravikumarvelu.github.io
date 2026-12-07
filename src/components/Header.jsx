@@ -24,6 +24,7 @@ export default function Header() {
           <div className="nav-links">
             <a href="#focus">{navigation.expertise}</a>
             <a href="#experience">{navigation.experience}</a>
+            <a href="#projects">{navigation.projects}</a>
             <a className="contact-link" href="#contact">
               {navigation.contact}
             </a>

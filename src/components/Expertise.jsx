@@ -28,6 +28,14 @@ export default function Expertise() {
             </article>
           ))}
         </div>
+        <div className="skills">
+          <h3>Skills</h3>
+          <ul className="tag-list" aria-label="Skills">
+            {expertise.skills.map((skill) => (
+              <li key={skill}>{skill}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

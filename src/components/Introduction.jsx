@@ -3,6 +3,7 @@ import ExternalLink from "./ExternalLink.jsx";
 
 export default function Introduction() {
   const { identity, links, hero } = portfolio;
+  const resumeUrl = import.meta.env.VITE_RESUME_URL;
 
   return (
     <section className="hero" id="home">
@@ -21,6 +22,11 @@ export default function Introduction() {
             <a className="button" href={links.email}>
               {hero.connectLabel} <span aria-hidden="true">↗</span>
             </a>
+            {resumeUrl && (
+              <ExternalLink className="button resume-button" href={resumeUrl}>
+                {hero.resumeLabel}
+              </ExternalLink>
+            )}
             <ExternalLink className="text-link" href={links.github}>
               {hero.githubLabel}
             </ExternalLink>

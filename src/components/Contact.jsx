@@ -7,6 +7,7 @@ export default function Contact() {
     <section className="contact" id="contact">
       <div className="wrap contact-inner">
         <div>
+          <div className="section-kicker">{contact.kicker}</div>
           <h2>{contact.heading}</h2>
           <p>{contact.description}</p>
         </div>
